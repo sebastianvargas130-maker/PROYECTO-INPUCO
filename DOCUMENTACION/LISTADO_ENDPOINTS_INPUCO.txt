@@ -1,0 +1,60 @@
+PROYECTO INPUCO S.A.S.
+LISTADO DE ENDPOINTS DE LAS API
+
+Servidor local:
+http://localhost:3000
+
+1. API DE USUARIOS
+
+POST /api/usuarios/registro
+Permite registrar un usuario nuevo.
+
+POST /api/usuarios/login
+Permite iniciar sesión y validar las credenciales.
+
+2. API DE PRODUCTOS
+
+GET /api/productos
+Consultar y listar productos.
+
+GET /api/productos/:id
+Consultar un producto por su ID.
+
+POST /api/productos
+Registrar un producto.
+
+PUT /api/productos/:id
+Actualizar un producto.
+
+DELETE /api/productos/:id
+Eliminar un producto.
+
+3. API DE CLIENTES
+
+GET /api/clientes
+Consultar y listar clientes.
+
+GET /api/clientes/:id
+Consultar un cliente por su ID.
+
+POST /api/clientes
+Registrar un cliente.
+
+PUT /api/clientes/:id
+Actualizar un cliente.
+
+DELETE /api/clientes/:id
+Eliminar un cliente.
+
+4. API DE FACTURACIÓN
+
+POST /api/facturas
+Registrar una factura.
+
+5. PRUEBA DE CONEXIÓN
+
+GET /api/prueba-db
+Comprobar la conexión con la base de datos MySQL.
+
+Nota:
+Los servicios fueron probados mediante solicitudes HTTP utilizando Postman. El servidor debe estar ejecutándose para realizar las pruebas locales.
