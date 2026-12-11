@@ -53,9 +53,12 @@ alt="${producto.nombre}">
                           Precio: $${Number(producto.precio).toLocaleString("es-CO")} COP
                         </p>
                         <p class="card-text">Stock: ${producto.stock}</p>
-                        <button class="btn btn-primary">
-                            Agregar al carrito
-                        </button>
+                        <button class="btn btn-primary btn-agregar-carrito"
+    data-id="${producto.id_producto}"
+    data-nombre="${producto.nombre}"
+    data-precio="${producto.precio}">
+    Agregar al carrito
+</button>
                     </div>
                 </div>
             `;
@@ -69,3 +72,29 @@ alt="${producto.nombre}">
 }
 
 cargarProductos();
+// AGREGAR PRODUCTOS AL CARRITO
+document.addEventListener("click", function (e) {
+    if (e.target.classList.contains("btn-agregar-carrito")) {
+
+        const producto = {
+            id: e.target.dataset.id,
+            nombre: e.target.dataset.nombre,
+            precio: Number(e.target.dataset.precio),
+            cantidad: 1
+        };
+
+        let carrito = JSON.parse(localStorage.getItem("carritoINPUCO")) || [];
+
+        const existente = carrito.find(p => p.id === producto.id);
+
+        if (existente) {
+            existente.cantidad++;
+        } else {
+            carrito.push(producto);
+        }
+
+        localStorage.setItem("carritoINPUCO", JSON.stringify(carrito));
+
+        alert("Producto agregado al carrito correctamente");
+    }
+});

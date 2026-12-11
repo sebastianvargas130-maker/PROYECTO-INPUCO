@@ -37,8 +37,6 @@
 </style>
 </head>
 <body>
-</head>
-<body>
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
@@ -133,7 +131,7 @@ const API_CLIENTES = "http://localhost:3000/api/clientes";
 const API_PRODUCTOS = "http://localhost:3000/api/productos";
 
 let productosDisponibles = [];
-let carrito = [];
+let carrito = JSON.parse(localStorage.getItem("carritoINPUCO")) || [];
 
 async function cargarClientes() {
     try {
@@ -326,8 +324,9 @@ const fechaFactura = new Date().toLocaleDateString("es-CO");
             </div>
         `;
 
-        carrito = [];
-        mostrarDetalle();
+       carrito = [];
+localStorage.removeItem("carritoINPUCO");
+mostrarDetalle();
 
     } catch (error) {
         document.getElementById("mensaje").innerHTML =
@@ -335,7 +334,22 @@ const fechaFactura = new Date().toLocaleDateString("es-CO");
     }
 });
 cargarClientes();
-cargarProductos();
+
+cargarProductos().then(() => {
+    carrito.forEach(item => {
+        const producto = productosDisponibles.find(
+            p => Number(p.id_producto) === Number(item.id)
+        );
+
+        if (producto) {
+            item.id_producto = Number(producto.id_producto);
+            item.nombre = producto.nombre;
+            item.precio = Number(producto.precio);
+        }
+    });
+
+    mostrarDetalle();
+});
 </script>
 
 </body>

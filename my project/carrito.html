@@ -42,6 +42,12 @@
                 </li>
 
                 <li class="nav-item">
+    <a class="nav-link" href="facturacion.html">
+        Facturación
+    </a>
+</li>
+
+                <li class="nav-item">
                     <a class="nav-link" href="registro.html">
                         Registro
                     </a>
@@ -60,34 +66,109 @@
     </nav>
 
 
-    <div class="container my-5">
+    
 
         <h1 class="text-center mb-4">
             Carrito de compras
         </h1>
 
         <div class="card">
+<div class="container my-5">
 
-            <div class="card-body text-center">
+    <h1 class="text-center mb-4">Carrito de compras</h1>
 
-                <h4>
-                    Tu carrito esta vacio
-                </h4>
+    <div id="contenidoCarrito"></div>
 
-                <p>
-                    Agrega productos desde nuestra seccion de productos.
-                </p>
+</div>
 
-                <a href="productos.html" class="btn btn-primary">
-                    Ver productos
-                </a>
+<script>
+function mostrarCarrito() {
 
+    const carrito = JSON.parse(localStorage.getItem("carritoINPUCO")) || [];
+    const contenido = document.getElementById("contenidoCarrito");
+
+    if (carrito.length === 0) {
+        contenido.innerHTML = `
+            <div class="card">
+                <div class="card-body text-center">
+                    <h4>Tu carrito está vacío</h4>
+                    <p>Agrega productos desde nuestra sección de productos.</p>
+                    <a href="productos.html" class="btn btn-primary">Ver productos</a>
+                </div>
             </div>
+        `;
+        return;
+    }
 
+    let total = 0;
+
+    let html = `
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Producto</th>
+                        <th>Precio</th>
+                        <th>Cantidad</th>
+                        <th>Subtotal</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+    `;
+
+    carrito.forEach((producto, indice) => {
+        const subtotal = producto.precio * producto.cantidad;
+        total += subtotal;
+
+        html += `
+            <tr>
+                <td>${producto.nombre}</td>
+                <td>$${producto.precio.toLocaleString("es-CO")} COP</td>
+                <td>${producto.cantidad}</td>
+                <td>$${subtotal.toLocaleString("es-CO")} COP</td>
+                <td>
+                    <button class="btn btn-danger btn-sm"
+                        onclick="eliminarProducto(${indice})">
+                        Eliminar
+                    </button>
+                </td>
+            </tr>
+        `;
+    });
+
+    html += `
+                </tbody>
+            </table>
         </div>
 
-    </div>
+        <h4 class="text-end mb-3">
+            Total: $${total.toLocaleString("es-CO")} COP
+        </h4>
 
+        <div class="d-flex justify-content-between">
+            <a href="productos.html" class="btn btn-primary">Seguir comprando</a>
+            <button class="btn btn-danger" onclick="vaciarCarrito()">Vaciar carrito</button>
+        </div>
+    `;
+
+    contenido.innerHTML = html;
+}
+
+function eliminarProducto(indice) {
+    let carrito = JSON.parse(localStorage.getItem("carritoINPUCO")) || [];
+    carrito.splice(indice, 1);
+    localStorage.setItem("carritoINPUCO", JSON.stringify(carrito));
+    mostrarCarrito();
+}
+
+function vaciarCarrito() {
+    localStorage.removeItem("carritoINPUCO");
+    mostrarCarrito();
+}
+
+mostrarCarrito();
+</script>
 </body>
 
 </html>
